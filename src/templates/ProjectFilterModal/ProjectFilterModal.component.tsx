@@ -9,9 +9,7 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
-import React, {
-  useCallback,
-} from 'react';
+import React, { useCallback } from 'react';
 
 export interface ProjectFilterModalProps {
   open: boolean;
@@ -41,6 +39,7 @@ export const ProjectFilterModal = (
       fullWidth
       aria-label='Filters for the Projects'
       aria-labelledby='filter-modal-title'
+      data-testid='a11y-modal-container'
     >
       <DialogTitle
         id='filter-modal-header'
@@ -65,7 +64,9 @@ export const ProjectFilterModal = (
           aria-label='Close Modal Button'
           variant='outlined'
           onClick={handleClose}
-          endIcon={<CloseRounded />}
+          endIcon={
+            <CloseRounded data-testid='a11y-modal-container-close-btn' />
+          }
         >
           Close
         </Button>
